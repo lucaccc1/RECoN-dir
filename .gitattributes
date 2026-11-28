@@ -1,1 +1,6 @@
+dataset/* linguist-vendored
 dataset/** linguist-vendored
+dataset/**/* linguist-vendored
+dataset/* linguist-detectable=false
+dataset/** linguist-detectable=false
+dataset/**/* linguist-detectable=false
