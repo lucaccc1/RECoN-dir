@@ -1,155 +1,106 @@
-# RECoN/DIR
-
-*Read this in other languages: [English](#english-version), [Italiano](#versione-italiana).*
-
-## English Version
-
-This repository contains the complete software infrastructure developed for the analysis, prediction, and semantic validation of decompiled C code using LLMs.
-
-The project aims to evaluate the effectiveness of artificial intelligence models in understanding the logic of stripped binaries and reassigning meaningful names to functions and variables. The pipeline automates the entire workflow: it starts with source code compilation and structured extraction via IDA Pro, enriches the decompiled code context through inlining algorithms, and finally performs inference and automated evaluation. Model performances are measured using both classic algorithmic metrics and an advanced semantic metric based on the LLM-as-a-Judge paradigm.
-
-This entire project is the subject of my bachelor's thesis at Sapienza University of Rome.
-
-## Prerequisites
-
-You need to have IDA and Ollama installed. Below are the official download links:
-
-https://hex-rays.com/pricing?section=individuals
-
-https://ollama.com/download
-
-### Local Model Management (Ollama)
-
-The system relies on Ollama to run inference models locally. Below are some useful commands for managing the models:
-
-Download a new model:
-
-    ollama pull <model_name>
-
-List currently downloaded models:
-
-    ollama list
-
-Remove an unused model to free up disk space:
-
-    ollama rm <model_name>
-
-## Dependencies and Installation
-
-Before running the scripts, you need to install the required Python libraries for API interaction, metrics calculation, and report generation:
-
-    pip install ollama thefuzz scikit-learn google-genai python-dotenv pandas seaborn matplotlib Jinja2
-
-## Main Workflow
-
-Below are the commands to execute the different stages of the pipeline, from data preparation to the final evaluation.
-
-### 1. Dataset Preparation
-
-The repository includes the dataset used for the experiments detailed in the thesis, but it can be replaced with any dataset of C functions.
-
-    ./scripts/build_dataset.sh
-
-If new C source files have been added, you need to compile the updated binaries.
-
-Extract structural information and decompiled code by running the script that connects to IDA Pro in the background:
-
-    ./scripts/run_ida.sh
-
-If desired, the JSON dataset can be analyzed with an expanded context using first-level semantic inlining:
-
-    ./scripts/ida/inliner.py
-
-**Complete Pipeline:**
-To execute compilation, IDA extraction, and final JSON dataset generation in a single run:
-
-    ./scripts/build_dataset.sh && ./scripts/run_ida.sh && ./scripts/ida/inliner.py
-
-### 2. AI Inference
-
-Start the analysis engine. The script will query the models locally (via Ollama) to generate predictions and use Gemini for semantic evaluation (LLM-as-a-Judge):
-
-    python scripts/ai_engine/client.py
-
-### 3. Report Generation
-
-Process the results produced in the inference phase to automatically generate graphs and LaTeX-formatted tables for export:
-
-    python scripts/evaluation/main.py
-
----
-
-## Versione Italiana
-
-Questo repository contiene l'intera infrastruttura software sviluppata per l'analisi, la predizione e la validazione semantica di codice C decompilato attraverso l'utilizzo di LLM. 
-
-Il progetto mira a valutare l'efficacia di modelli di intelligenza artificiale nel comprendere la logica di binari strippati e nel riassegnare nomi significativi a funzioni e variabili. La pipeline automatizza l'intero flusso di lavoro: parte dalla compilazione del codice sorgente e dall'estrazione strutturata tramite IDA Pro, arricchisce il contesto del codice decompilato attraverso algoritmi di inlining, ed esegue infine l'inferenza e la valutazione automatica. Le performance dei modelli sono misurate sia tramite metriche algoritmiche classiche, sia tramite una metrica semantica avanzata basata sul paradigma LLM-as-a-Judge.
-
-L'intero progetto è oggetto della mia tesi di laurea triennale presso La Sapienza.
-
-## Prerequisiti
-
-Serve avere installato IDA e Ollama. Di seguito i link ufficiali per il download:
-
-https://hex-rays.com/pricing?section=individuals
-
-https://ollama.com/download
-
-### Gestione Modelli Locali (Ollama)
-
-Il sistema si appoggia a Ollama per l'esecuzione in locale dei modelli di inferenza. Di seguito i comandi utili per la gestione dei modelli:
-
-Scaricare un nuovo modello:
-
-    ollama pull <nome_modello>
-
-Visualizzare la lista dei modelli attualmente scaricati:
-
-    ollama list
-
-Rimuovere un modello inutilizzato per liberare spazio su disco:
-
-    ollama rm <nome_modello>
-
-## Dipendenze e Installazione
-
-Prima di eseguire gli script, è necessario installare le librerie Python richieste per l'interazione con le API, il calcolo delle metriche e la generazione dei report:
-
-    pip install ollama thefuzz scikit-learn google-genai python-dotenv pandas seaborn matplotlib Jinja2
-
-## Workflow Principale
-
-Di seguito i comandi per eseguire le diverse fasi della pipeline, dalla preparazione dei dati alla valutazione finale.
-
-### 1. Preparazione del Dataset
-
-Nella repo è presente il dataset utilizzato per gli esperimenti necessari per la stesura della relazione, ma si può sostituire con qualsiasi dataset di funzioni C.
-
-    ./scripts/build_dataset.sh
-
-Se sono stati aggiunti nuovi file sorgente C, è necessario compilare i binari aggiornati.
-
-Estrai le informazioni strutturali e il codice decompilato avviando lo script che si connette a IDA Pro in background:
-
-    ./scripts/run_ida.sh
-
-Se vuoi, si può analizzare il dataset JSON con un contesto espanso grazie ad un inlining semantico di primo livello:
-
-    ./scripts/ida/inliner.py
-
-**Pipeline Completa:**
-Per eseguire in un'unica soluzione la compilazione, l'estrazione con IDA e la generazione del dataset JSON finale:
-
-    ./scripts/build_dataset.sh && ./scripts/run_ida.sh && ./scripts/ida/inliner.py
-
-### 2. Inferenza AI
-
-Avvia il motore di analisi. Lo script interrogherà i modelli in locale (tramite Ollama) per generare le predizioni e utilizzera' Gemini per la valutazione semantica (LLM-as-a-Judge):
-
-    python scripts/ai_engine/client.py
-
-### 3. Generazione Report
-
-Elabora i risultati prodotti nella fase di inferenza per generare automaticamente i grafici e le tabelle formattate in LaTeX per l'esportazione:
-
-    python scripts/evaluation/main.py
+# 🔍 RECoN/DIR
+
+An end-to-end automated pipeline for evaluating Large Language Models on **reverse engineering and semantic recovery of stripped C binaries**. The framework compiles C source algorithms into paired debug/stripped binaries, extracts Hex-Rays pseudo-C decompilations via headless IDA Pro, enriches call-site context through first-level semantic inlining, runs local LLM inference via Ollama, and benchmarks predicted function/variable names using both lexical metrics and an **LLM-as-a-Judge** semantic evaluator.
+
+> *Developed as my Bachelor's Thesis in Computer Engineering at **Sapienza University of Rome**.*
+
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![IDA Pro](https://img.shields.io/badge/Disassembler-IDA%20Pro%20%2F%20Hex--Rays-00599C)
+
+## Architecture & Pipeline
+
+### 1. Compilation & Headless IDA Pro Extraction (`scripts/build_dataset.sh`, `scripts/ida/`)
+* **Paired Binary Compilation:** Compiles a multi-domain C algorithm dataset (sorting, graphs, dynamic programming, cryptography, networking, data structures, numerical methods) into unstripped (`dataset/bin_debug/`) and stripped (`dataset/bin_stripped/`) binaries.
+* **Ground-Truth Extraction (`extract_gt.py`):** Runs IDA Pro in batch/headless mode (`ida_auto.auto_wait()`) on debug binaries, filtering out compiler/runtime stubs (`_init`, `frame_dummy`, `FUNC_LIB`, `FUNC_THUNK`, `sub_*`) to map each function address (`0x...`) to its original symbol name and local variables (`lvars`).
+* **Decompiled Code Extraction (`extract_decomp.py`):** Decompiles stripped binaries via the Hex-Rays API, extracting stripped identifiers (`sub_*`), pseudo-C code, and placeholder local variables into structured JSON inputs (`data/llm_inputs/`).
+* **First-Level Semantic Inlining (`inliner.py`):** Expands caller context by inlining callee implementations (`data/llm_inputs_inlined/`) to measure how additional inter-procedural context affects LLM reasoning accuracy and latency.
+
+### 2. Local LLM Inference & Structured Reverse Engineering (`scripts/ai_engine/client.py`)
+* Evaluates open-weight code models locally via **Ollama**-including `qwen2.5-coder:14b`, `deepseek-coder-v2:16b`, and `starcoder2:15b`-across both standard and inlined datasets.
+* Uses a structured reverse-engineering prompt guiding the model through syscall/library identification, data-flow analysis, control-flow inspection, and domain inference before enforcing strict JSON output (`suggested_function_name` in `snake_case` and `suggested_variables`).
+* Tracks function complexity tiers (`SMALL` $\le 10$ LOC, `MEDIUM` $\le 50$ LOC, `LARGE` $> 50$ LOC) and per-function inference time (`execution_time`).
+
+### 3. Multi-Dimensional Evaluation & LaTeX Reporting (`scripts/evaluation/main.py`)
+Because semantically valid function names often differ lexically from ground truth (e.g., `compute_gcd` vs. `euclid_greatest_common_divisor`), every prediction is scored across **five complementary metrics**:
+
+| Metric | Type | Implementation Details |
+| :--- | :---: | :--- |
+| **Exact Match** | Lexical (Strict) | Binary match (`1` / `0`) against original debug symbol |
+| **Levenshtein Similarity** | Lexical (Edit) | `thefuzz.fuzz.ratio` computed on raw and `_`-normalized names |
+| **Jaccard Index** | Token Overlap | Splits `camelCase` and `snake_case` tokens to measure keyword coverage |
+| **Cosine Similarity** | Subword N-Gram | Character `(2, 3)`-gram `CountVectorizer` cosine similarity |
+| **LLM-as-a-Judge** | Semantic | Deterministic (`temperature=0.0`) evaluation via `gemini-3-flash-preview` verifying whether the predicted name faithfully describes the ground-truth C logic |
+
+Running `scripts/evaluation/main.py` aggregates all JSON evaluation reports into 300-DPI **Seaborn/Matplotlib** plots (`data/graphs/`)-covering global comparisons, domain categories, LOC size impact, inlining gains, inter-model disagreement/agreement matrices, and accuracy-vs-latency tradeoffs-alongside publication-ready **LaTeX tables**.
+
+## Project Structure
+
+```text
+├── data/
+│   ├── ground_truth/             # Original symbol names & lvars extracted from debug binaries
+│   ├── llm_inputs/               # Stripped Hex-Rays pseudo-C JSON inputs
+│   ├── llm_inputs_inlined/       # Context-enriched JSON inputs via 1st-level semantic inlining
+│   ├── evaluation_reports/       # Per-binary, per-model JSON evaluation logs & metrics
+│   └── graphs/                   # Generated 300-DPI charts and LaTeX tables
+├── dataset/
+│   ├── src/                      # C source files across 20+ algorithmic & system domains
+│   ├── bin_debug/                # Compiled binaries with debug symbols
+│   └── bin_stripped/             # Stripped target binaries for decompilation
+├── scripts/
+│   ├── build_dataset.sh          # Compiles C sources into paired debug/stripped binaries
+│   ├── run_ida.sh                # Headless IDA Pro batch runner for GT & stripped extraction
+│   ├── ida/
+│   │   ├── extract_gt.py         # IDAPython ground-truth extractor
+│   │   ├── extract_decomp.py     # IDAPython Hex-Rays pseudo-C extractor
+│   │   └── inliner.py            # First-level semantic call-graph inliner
+│   ├── ai_engine/
+│   │   └── client.py             # Ollama inference runner + lexical & LLM-as-a-Judge scorer
+│   ├── evaluation/
+│   │   ├── main.py               # Master script for charts and LaTeX table generation
+│   │   ├── data_loader.py        # Report aggregator and dataframe builder
+│   │   └── *.py                  # Specialized plotters (global, category, size, inlining, tradeoff, disagreement)
+│   └── fix/
+│       └── fix_dimension.py      # Dataset metadata repair utility
+├── requirements.txt
+└── README.md
+```
+
+## Prerequisites & Installation
+
+1. **System Tools:**
+   * **IDA Pro** with the **Hex-Rays Decompiler** plugin (`idat64` accessible in `PATH` or configured in `scripts/run_ida.sh`).
+   * **Ollama** installed and running locally, with target models pulled:
+     ```bash
+     ollama pull <model_name>
+     ```
+
+2. **Python Environment:**
+   ```bash
+   git clone [https://github.com/lucaccc1/valutazione-llm-per-analisi-statica-binari.git](https://github.com/lucaccc1/valutazione-llm-per-analisi-statica-binari.git)
+   cd valutazione-llm-per-analisi-statica-binari
+   pip install -r requirements.txt
+   ```
+
+3. **Environment Variables:**
+   Create a `.env` file in the project root containing your Gemini API key for the LLM-as-a-Judge module:
+   ```env
+   GOOGLE_API_KEY=your_api_key_here
+   ```
+
+## Quickstart
+
+### 1. Build Binaries, Extract Decompilations & Apply Inlining
+```bash
+./scripts/build_dataset.sh && ./scripts/run_ida.sh && python scripts/ida/inliner.py
+```
+
+### 2. Run LLM Inference & Semantic Evaluation
+Configure the target model (`modello`) and input dataset (`llm_inputs` vs. `llm_inputs_inlined`) in `scripts/ai_engine/client.py`, then run:
+```bash
+python scripts/ai_engine/client.py
+```
+
+### 3. Generate Graphs & LaTeX Tables
+```bash
+python scripts/evaluation/main.py
+```
