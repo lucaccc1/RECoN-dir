@@ -1,0 +1,9 @@
+ollama
+thefuzz
+scikit-learn
+google-genai
+python-dotenv
+pandas
+seaborn
+matplotlib
+Jinja2
