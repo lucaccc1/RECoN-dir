@@ -7,6 +7,11 @@ An end-to-end automated pipeline for reverse engineering and semantic recovery o
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
 ![IDA Pro](https://img.shields.io/badge/Disassembler-IDA%20Pro%20%2F%20Hex--Rays-00599C)
 
+<p align="center">
+  <img src="assets/01_global_comparison_inlined.png" width="48.35%" />
+  <img src="assets/04_impact_of_inlining.png" width="47%" />
+</p>
+
 ## Architecture & Pipeline
 
 ### 1. Compilation & Headless IDA Pro Extraction (`scripts/build_dataset.sh`, `scripts/ida/`)
