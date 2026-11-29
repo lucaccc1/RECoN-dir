@@ -1,4 +1,4 @@
-# 🔍 RECoN/DIR
+# 🔍 RECoN/dir
 
 An end-to-end automated pipeline for evaluating Large Language Models on **reverse engineering and semantic recovery of stripped C binaries**. The framework compiles C source algorithms into paired debug/stripped binaries, extracts Hex-Rays pseudo-C decompilations via headless IDA Pro, enriches call-site context through first-level semantic inlining, runs local LLM inference via Ollama, and benchmarks predicted function/variable names using both lexical metrics and an **LLM-as-a-Judge** semantic evaluator.
 
