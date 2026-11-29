@@ -1,6 +1,6 @@
-# 🔍 RECoN/DIR
+# 🔍 RECoN/dir
 
-An end-to-end automated pipeline for evaluating Large Language Models on **reverse engineering and semantic recovery of stripped C binaries**. The framework compiles C source algorithms into paired debug/stripped binaries, extracts Hex-Rays pseudo-C decompilations via headless IDA Pro, enriches call-site context through first-level semantic inlining, runs local LLM inference via Ollama, and benchmarks predicted function/variable names using both lexical metrics and an **LLM-as-a-Judge** semantic evaluator.
+An end-to-end automated pipeline for reverse engineering and semantic recovery of stripped C binaries, designed to infer descriptive function and variable names and benchmark Large Language Models on static analysis tasks.
 
 > *Developed as my Bachelor's Thesis in Computer Engineering at **Sapienza University of Rome**.*
 
@@ -76,7 +76,7 @@ Running `scripts/evaluation/main.py` aggregates all JSON evaluation reports into
 
 2. **Python Environment:**
    ```bash
-   git clone [https://github.com/lucaccc1/valutazione-llm-per-analisi-statica-binari.git](https://github.com/lucaccc1/valutazione-llm-per-analisi-statica-binari.git)
+   git clone https://github.com/lucaccc1/valutazione-llm-per-analisi-statica-binari.git
    cd valutazione-llm-per-analisi-statica-binari
    pip install -r requirements.txt
    ```
